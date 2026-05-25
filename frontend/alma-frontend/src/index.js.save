@@ -1,0 +1,23 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import RequireAuth from "./auth/RequireAuth";
+import LoginBox from "./components/LoginBox";
+import Dashboard from "./components/AlmaScanDashboard"; // or whatever your main page is
+
+export default function App() {
+  return (
+    <BrowserRouter basename="/app">
+      <Routes>
+        <Route path="/login" element={<LoginBox />} />
+        <Route
+          path="/dashboard"
+          element={
+            <RequireAuth>
+              <Dashboard />
+            </RequireAuth>
+          }
+        />
+        <Route path="*" element={<LoginBox />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
